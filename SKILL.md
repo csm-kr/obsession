@@ -101,6 +101,20 @@ Small and fast cycles. Many cycles a day beat one big attempt.
 - Report numbers, not "done": main metric moved this much, bench this much, acceleration this much, and when the unmeasured parts get measured. If you fall short, give the real number. An honest failure beats a dressed-up success.
 - Anything that goes outside (posting, sending, paying, deleting, remote changes) needs its own permission. Once a format is approved, repeating inside that format is fine.
 
+## 9. The map itself evolves (categories × tracks)
+
+A big goal is never one number. Split it into **categories** (e.g. image, video, audio, story, weights, channels, loop) and each category into **tracks**. Every track has the same shape: metric → judge → current champion → version table (one change, score before/after, verdict, commit). `tracks/README.md` is the map; `templates/TRACK.md` is the shape.
+
+- **The map changes too.** Weekly (and whenever the user names something new), review the map and log every change in `tracks/CHANGES.md`:
+  - **Add** a track when the user asks for something new, a new outside capability appears, or a new bottleneck shows up.
+  - **Split** a track when one metric hides two problems that need different judges.
+  - **Merge** tracks that share a judge and a lever.
+  - **Retire** a track whose metric saturated or no longer moves the main metric (keep the file, mark it retired, say why).
+  - **Re-rank** categories by gain per resource unit.
+- **Taste ledger.** For anything judged by taste (design, voice, thumbnails), keep `TASTE.md` per track: the user's exact words with a date, and the rule each one implies. The next version obeys every rule; on conflict the newest words win. Reference styles are measured from real frames, not described from memory.
+- **Resource split.** With one scarce resource (one GPU), run one queue in order. Start with a share per category, then each week move +5%p toward the category with the most gain per GPU hour and −5%p from plateaued ones, never below a small exploration floor. The user's own production pre-empts the lab. Write it down (`GPU.md`).
+- **Show the climb.** Outward channels are tracks too. Post the day's winning cycle (before/after, real numbers) inside the approved format, and track followers, views and retention like any other metric.
+
 ## Output (first setup)
 
 1. Re-set goal: one sentence, main metric, companion numbers, constraints, what we won't do (with evidence and when to revisit)
